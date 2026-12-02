@@ -819,4 +819,749 @@
       "caminho_sistema": "CRM → Order List e CRM → Customer List",
       "o_que_verificar": "• Verificar o histórico de pedidos e as etiquetas do cliente.\n• Verificar se existe realmente um pedido registrado como 'Rejeitado' (已拒绝) ou se houve erro técnico no envio.",
       "o_que_fazer": "• Se o pedido consta como 'Rejeitado': Explicar com respeito que a aprovação passa por critérios internos e automáticos de análise de crédito.\n• Se NÃO houver registro de solicitação: Verificar erro técnico no app e encaminhar UID para Operações.",
-      "msg_pronta": "Olá! Verifiquei o seu cadastro em nosso sistema e a sua solicitação não foi aprovada pela nossa análise automática de crédito.\n\nA avaliação considera diversos critérios internos e de perfil no momento do pedido, e infelizmente não temos
+      "msg_pronta": "Olá! Verifiquei o seu cadastro em nosso sistema e a sua solicitação não foi aprovada pela nossa análise automática de crédito.\n\nA avaliação considera diversos critérios internos e de perfil no momento do pedido, e infelizmente não temos acesso aos detalhes específicos da recusa nem podemos alterar o resultado manualmente.\n\nCaso você esteja enfrentando algum erro técnico que impeça a conclusão do envio da proposta no aplicativo, por favor, nos avise e envie um print da tela para verificarmos.",
+      "encaminhar_supervisor": "Se houver dúvida sobre bloqueio indevido no perfil.",
+      "encaminhar_operacoes": "Quando não houver registro de pedido no CRM e o cliente não conseguir avançar no aplicativo (encaminhar UID).",
+      "observacoes": "Não inventar motivos para a recusa.",
+      "keywords": "recusado, negado, reprovado, não aprovado, nunca foi aprovado, crédito negado, 已拒绝",
+      "status_validacao": "Fluxo padrão (revisar termos locais)"
+    },
+    {
+      "ref": "SOP-26",
+      "categoria": "Reclamações",
+      "problema": "26. Cliente afirma que o empréstimo foi contratado sem autorização",
+      "lark_obs": "Alegação de solicitação não reconhecida; orientadas verificações de segurança",
+      "quando_utilizar": "Quando o cliente alega que não solicitou ou não autorizou o empréstimo que foi contratado ou desembolsado em seu nome/conta.",
+      "como_consultar": "Consultar detalhadamente todos os registros do pedido, etiquetas, logs de acesso e horários de contratação e desembolso.",
+      "caminho_sistema": "CRM → Order List e CRM → Order Management → Disbursement List",
+      "o_que_verificar": "• Horário exato da solicitação e horário do desembolso.\n• Etiquetas e registros técnicos do pedido.\n• Dados da conta bancária de destino.",
+      "o_que_fazer": "• Acolher a reclamação imediatamente sem confrontar o cliente.\n• NUNCA afirmar que o cliente autorizou sem evidência.\n• NUNCA impor pagamento de juros ou descontos sem validação.\n• Encaminhar imediatamente para Segurança/Compliance/Supervisão.",
+      "msg_pronta": "Olá! Levamos a sua manifestação muito a sério e já registramos a sua contestação sobre a contratação deste empréstimo.\n\nEncaminhamos imediatamente o seu caso e os registros da operação para análise da nossa equipe especializada de segurança e auditoria. Pedimos que aguarde o retorno da nossa equipe com as orientações oficiais após a verificação.\n\nPor segurança, não realize nenhuma transferência para contas de terceiros ou fora dos canais oficiais enquanto analisamos o ocorrido.",
+      "encaminhar_supervisor": "IMEDIATO: Escalar para supervisão, Compliance e Segurança.",
+      "encaminhar_operacoes": "Encaminhar UID, ID do pedido e horários para auditoria técnica e bloqueio preventivo de cobranças durante a análise.",
+      "observacoes": "PONTO PARA VALIDAR: Proibido exigir pagamento ou aplicar condições automáticas sem validação jurídica.",
+      "keywords": "não pedi, sem autorização, não contratei, empréstimo indevido, caiu sem pedir, fraude contratação",
+      "status_validacao": "Validar fluxo de empréstimo não autorizado"
+    },
+    {
+      "ref": "SOP-27",
+      "categoria": "Reclamações",
+      "problema": "27. Reclamação sobre valor baixo, juros altos (CET) ou prazo curto",
+      "lark_obs": "Reclamação sobre taxa de juros; explicado Custo Efetivo Total (CET)",
+      "quando_utilizar": "Quando o cliente registra uma reclamação formal sobre as condições comerciais ou taxas do empréstimo contratado.",
+      "como_consultar": "Consultar os valores exatos e a data de vencimento do contrato no CRM.",
+      "caminho_sistema": "CRM → Order List / CRM → Repayment Plan",
+      "o_que_verificar": "Conferir os valores contratados, valor líquido liberado, encargos (CET) e data de vencimento.",
+      "o_que_fazer": "• Acolher o cliente com empatia e explicar de forma transparente os valores e encargos contratuais (Custo Efetivo Total) exibidos antes da confirmação.\n• Registrar a insatisfação do cliente.\n• NUNCA prometer benefícios sem aprovação prévia.",
+      "msg_pronta": "Olá! Agradecemos por compartilhar sua insatisfação e compreendemos a sua preocupação em relação às condições do contrato.\n\nConforme registrado no momento da contratação, o valor total do pedido é de [VALOR TOTAL] (incluindo os encargos que compõem o Custo Efetivo Total da operação), com vencimento em [DATA DE VENCIMENTO], conforme exibido na tela de resumo antes da confirmação.\n\nVou registrar sua manifestação e encaminhar suas observações para avaliação do setor responsável.",
+      "encaminhar_supervisor": "Encaminhar caso o cliente solicite revisão formal ou negociação.",
+      "encaminhar_operacoes": "Não aplicável, salvo aprovação de ajuste pelo supervisor.",
+      "observacoes": "Validar política e nunca prometer redução antes da autorização.",
+      "keywords": "reclamação juros, valor muito baixo, abusivo, cet, prazo curto demais, insatisfeito com condições",
+      "status_validacao": "Fluxo padrão (revisar termos locais)"
+    },
+    {
+      "ref": "SOP-28",
+      "categoria": "Reclamações",
+      "problema": "28. Reclamação sobre desembolso, mas cliente recebeu cobrança",
+      "lark_obs": "Contestação de cobrança indevida; auditado histórico e esclarecido lançamento",
+      "quando_utilizar": "Quando o cliente reclama que está recebendo cobranças referentes a um empréstimo cujo dinheiro ele afirma não ter recebido.",
+      "como_consultar": "Consultar o status do desembolso e o plano de pagamento no CRM.",
+      "caminho_sistema": "1) CRM → Order Management → Disbursement List\n2) CRM → Repayment Plan",
+      "o_que_verificar": "Verificar se o desembolso consta como 'Sucesso' (成功) ou 'Falha' (失败) / 'Em processamento'.",
+      "o_que_fazer": "• Se 'Falha': Encaminhar imediatamente para Operações regularizar o contrato e suspender a cobrança indevida.\n• Se 'Sucesso': Seguir o fluxo de análise da operação e encaminhar para auditoria/Operações.",
+      "msg_pronta": "Olá! Lamentamos o transtorno e já estamos verificando a situação do desembolso vinculado a essa cobrança.\n\nRegistrei sua reclamação com prioridade e encaminhei para nossa equipe de Operações analisar o status da transferência bancária e regularizar o cadastro, se necessário. Por favor, aguarde nosso retorno com a atualização do seu caso.",
+      "encaminhar_supervisor": "Informar supervisão para acompanhar a suspensão de cobrança durante a análise.",
+      "encaminhar_operacoes": "OBRIGATÓRIO: Encaminhar imediatamente para Operações verificar o desembolso e corrigir o status do pedido se houve falha.",
+      "observacoes": "Prioridade alta: cobrar um cliente por um valor que falhou no desembolso gera risco grave.",
+      "keywords": "não recebi e estão cobrando, cobrança sem desembolso, cobrando empréstimo não recebido, cobrança indevida",
+      "status_validacao": "Fluxo padrão (revisar termos locais)"
+    },
+    {
+      "ref": "SOP-29",
+      "categoria": "Reclamações",
+      "problema": "29. Reclamação sobre cobrança / Mensagens ofensivas",
+      "lark_obs": "Manifestação do cliente registrada para avaliação",
+      "quando_utilizar": "Quando o cliente reclama da frequência das cobranças, de abordagem agressiva/desrespeitosa ou envia mensagens ofensivas.",
+      "como_consultar": "Consultar a data de vencimento, status de pagamento e histórico de cobranças no CRM.",
+      "caminho_sistema": "CRM → Repayment Plan / Histórico de Cobrança",
+      "o_que_verificar": "• Se o pedido já foi pago ou ainda está em aberto.\n• Detalhes da abordagem relatada pelo cliente.",
+      "o_que_fazer": "• Tratar o cliente com máximo respeito e empatia.\n• NUNCA justificar ou minimizar condutas agressivas.\n• Solicitar registros da conversa (prints, áudios, números) e encaminhar imediatamente para investigação.",
+      "msg_pronta": "Olá! Lamentamos profundamente pela experiência relatada e reforçamos que não compactuamos com qualquer abordagem desrespeitosa ou inadequada.\n\nPara que possamos investigar o ocorrido e tomar as providências cabíveis junto à equipe responsável, por favor, envie capturas de tela, números de contato ou registros das mensagens recebidas.\n\nJá registrei a sua reclamação para análise urgente da nossa supervisão.",
+      "encaminhar_supervisor": "IMEDIATO: Encaminhar evidências de cobrança agressiva para Supervisão e Compliance.",
+      "encaminhar_operacoes": "Para verificação do agente/assessoria responsável pelo contato e bloqueio de abusos.",
+      "observacoes": "PONTO PARA VALIDAR: Revisar políticas de cobrança conforme o Código de Defesa do Consumidor (CDC).",
+      "keywords": "cobrança abusiva, ameaça, assédio, ligação excessiva, cobrança agressiva, desrespeito",
+      "status_validacao": "Validar políticas de cobrança (CDC)"
+    },
+    {
+      "ref": "SOP-30",
+      "categoria": "Reclamações",
+      "problema": "30. Suspeita de fraude ou golpe",
+      "lark_obs": "Alegação de solicitação não reconhecida; orientadas verificações de segurança",
+      "quando_utilizar": "Quando o cliente relata ter sido abordado por golpistas usando o nome da empresa, ou suspeita que terceiros usaram seus dados.",
+      "como_consultar": "Consultar o cadastro e pedidos vinculados ao CPF/telefone/UID no CRM.",
+      "caminho_sistema": "CRM → Customer List e CRM → Order List",
+      "o_que_verificar": "• Qual canal foi utilizado no contato suspeito (WhatsApp, SMS, redes sociais).\n• Se existe algum pedido real no sistema.",
+      "o_que_fazer": "• Solicitar evidências relevantes (prints, números, comprovantes, links).\n• Orientar a NÃO realizar transferências para contas suspeitas ou de terceiros.\n• Encaminhar imediatamente para Operações, Segurança e Compliance.",
+      "msg_pronta": "Olá! Agradecemos por nos alertar imediatamente sobre essa situação.\n\nReforçamos que nossa empresa NUNCA solicita pagamentos, taxas de liberação ou transferências para contas bancárias pessoais ou fora do nosso aplicativo oficial. Por segurança, não realize nenhuma transferência ou pagamento para esses contatos.\n\nPor favor, envie capturas de tela das conversas, números de telefone ou links recebidos para que possamos encaminhar à nossa equipe de Segurança. Caso você já tenha realizado alguma transferência para terceiros, recomendamos que entre em contato imediatamente com o seu banco e registre um Boletim de Ocorrência.",
+      "encaminhar_supervisor": "IMEDIATO: Escalar para Supervisão, Segurança e Compliance.",
+      "encaminhar_operacoes": "Encaminhar todas as evidências para bloqueio de contas/pedidos fraudulentos.",
+      "observacoes": "Segurança máxima: sempre alertar sobre canais oficiais.",
+      "keywords": "golpe, fraude, estelionato, perfil falso, whatsapp falso, conta de terceiro, roubo de dados",
+      "status_validacao": "Fluxo padrão (revisar termos locais)"
+    },
+    {
+      "ref": "SOP-31",
+      "categoria": "Reclamações",
+      "problema": "31. Avaliação negativa na Google Play",
+      "lark_obs": "Manifestação do cliente registrada para avaliação",
+      "quando_utilizar": "Quando o cliente menciona uma avaliação negativa na Google Play ou quando o atendimento trata casos originados de avaliações na loja.",
+      "como_consultar": "Consultar o cadastro do cliente (se identificado) para entender o problema relatado na avaliação.",
+      "caminho_sistema": "CRM → Customer List / Order List",
+      "o_que_verificar": "Identificar qual é a dificuldade real do cliente para resolver a causa raiz.",
+      "o_que_fazer": "• Tratar o problema técnico ou operacional do cliente com agilidade.\n• ATENÇÃO CRÍTICA: NUNCA oferecer descontos ou dinheiro em troca da exclusão ou alteração de avaliação negativa.",
+      "msg_pronta": "Olá! Agradecemos pelo seu feedback na loja de aplicativos, pois sua opinião é muito importante para melhorarmos nossos serviços.\n\nGostaríamos de entender melhor o ocorrido para ajudar a resolver sua solicitação da melhor forma possível. Por favor, nos informe qual dificuldade você encontrou no aplicativo ou em seu pedido para que possamos verificar em nosso sistema.",
+      "encaminhar_supervisor": "Encaminhar para revisão da política de resposta à Google Play pelo Jurídico e Compliance.",
+      "encaminhar_operacoes": "Resolver o problema operacional apontado pelo cliente.",
+      "observacoes": "PONTO PARA VALIDAR (RISCO ALTO): Proibido condicionar descontos à remoção/edição de avaliação negativa.",
+      "keywords": "google play, loja de aplicativos, estrela, avaliação negativa, comentário na loja, review",
+      "status_validacao": "SUSPENSO: Validar resposta Google Play (Compliance)"
+    },
+    {
+      "ref": "SOP-32",
+      "categoria": "Reclamações",
+      "problema": "32. Reclamação encaminhada ao setor de pagamentos / Estorno",
+      "lark_obs": "Solicitação de devolução/estorno de valor; orientado procedimento de estorno",
+      "quando_utilizar": "Quando a reclamação envolve divergências financeiras, estornos ou conciliação de pagamentos.",
+      "como_consultar": "Consultar o histórico de desembolso e pagamentos no CRM.",
+      "caminho_sistema": "CRM → Order Management → Disbursement List / Repayment Records",
+      "o_que_verificar": "Reunir UID, número do pedido, comprovantes enviados pelo cliente e prints do CRM.",
+      "o_que_fazer": "• Registrar a reclamação de forma completa.\n• Encaminhar o dossiê para Operações ou Pós-venda (售后).\n• NUNCA pressionar o cliente a retirar reclamações (Reclame Aqui, Procon, Bacen).",
+      "msg_pronta": "Olá! Registramos formalmente a sua reclamação e reunimos os dados da sua operação para encaminhamento ao nosso setor especializado de Pagamentos e Pós-venda.\n\nNossa equipe está analisando o caso e acompanharemos a tratativa até a conclusão para lhe dar um retorno claro e transparente. Agradecemos pela sua paciência.",
+      "encaminhar_supervisor": "Acompanhar casos que ultrapassem o prazo interno de resposta.",
+      "encaminhar_operacoes": "OBRIGATÓRIO: Encaminhar para Operações / Pós-venda (售后) com todas as evidências.",
+      "observacoes": "Nunca condicionar atendimento à retirada de reclamações em plataformas públicas.",
+      "keywords": "setor de pagamentos, reembolso, estorno, reclamação financeira, pós-venda, 售后",
+      "status_validacao": "Validar tratamento de reclamações formais"
+    },
+    {
+      "ref": "SOP-33",
+      "categoria": "Reclamações",
+      "problema": "33. Outras reclamações / Insatisfação geral",
+      "lark_obs": "Manifestação do cliente registrada para avaliação",
+      "quando_utilizar": "Quando o cliente apresenta uma reclamação ou manifestação que não se enquadra diretamente nos itens anteriores.",
+      "como_consultar": "Consultar o cadastro básico do cliente para registrar o protocolo/atendimento.",
+      "caminho_sistema": "CRM → Customer List (Lista de clientes)",
+      "o_que_verificar": "Compreender o relato completo do cliente e verificar se há evidências anexadas.",
+      "o_que_fazer": "• Acolher o cliente com cordialidade e escuta ativa.\n• Registrar todas as informações de forma organizada e encaminhar ao setor responsável.",
+      "msg_pronta": "Olá! Agradecemos por entrar em contato e compartilhar sua manifestação conosco.\n\nRegistramos os detalhes do seu relato e encaminharemos as informações ao setor responsável para análise. Caso você tenha alguma captura de tela ou informação adicional que possa ajudar na verificação, por favor, envie por aqui. Retornaremos assim que tivermos uma atualização!",
+      "encaminhar_supervisor": "Encaminhar para supervisão quando o tema envolver risco jurídico ou insatisfação grave.",
+      "encaminhar_operacoes": "Direcionar para a área específica conforme a natureza da reclamação.",
+      "observacoes": "Sempre registrar o máximo de detalhes objetivos no atendimento.",
+      "keywords": "outras reclamações, sugestão, elogio, reclamação geral, insatisfação, ouvidoria",
+      "status_validacao": "Fluxo padrão (revisar termos locais)"
+    }
+  ],
+  "apps": [
+    { "nome": "CredDireto", "sistema": "IOS", "link_descarga": "http://web.findireto.com", "estado": "1", "links_retirados": "http://web.findireto.com", "app_id": "BR-IOS-H5", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "EmprestMais", "sistema": "IOS", "link_descarga": "http://web.emprestuse.com", "estado": "1", "links_retirados": "http://web.emprestuse.com", "app_id": "BR-IOS-H5-2", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "CredNotas", "sistema": "IOS", "link_descarga": "https://web.sotindung.com", "estado": "0", "links_retirados": "https://web.sotindung.com", "app_id": "BR-IOS-EMI-E01", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "CredRumo", "sistema": "IOS", "link_descarga": "http://web.credrumo.com", "estado": "0", "links_retirados": "http://web.credrumo.com", "app_id": "BR-IOS-EMI-E03", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "CredCresce", "sistema": "IOS", "link_descarga": "http://web.credcresce.com", "estado": "0", "links_retirados": "http://web.credcresce.com", "app_id": "BR-IOS-EMI-E04", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "ReguaCred", "sistema": "IOS", "link_descarga": "bit.ly/ReguaCred", "estado": "0", "links_retirados": "https://web.reguacred.com", "app_id": "BR-IOS-EMI-E05", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "BussolaCred", "sistema": "IOS", "link_descarga": "bit.ly/BussolaCred", "estado": "0", "links_retirados": "https://web.bussolacred.com/", "app_id": "BR-IOS-EMI-E07", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "CrediVigia", "sistema": "IOS", "link_descarga": "bit.ly/CrediVigia", "estado": "1", "links_retirados": "", "app_id": "BR-IOS-EMI-E09", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "VertexCredito", "sistema": "Android", "link_descarga": "https://bit.ly/3P7SaqM", "estado": "1", "links_retirados": "", "app_id": "BR-Android-H5", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "EmprestJa", "sistema": "Android", "link_descarga": "http://web.emprestja.com", "estado": "0", "links_retirados": "", "app_id": "BR-Android-E01", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "CreditoLeve", "sistema": "Android", "link_descarga": "https://web.creditoleve.com", "estado": "1", "links_retirados": "", "app_id": "BR-Android-E02", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "SaqueJa", "sistema": "Android", "link_descarga": "https://bit.ly/43J8rG7", "estado": "1", "links_retirados": "", "app_id": "BR-Android-E03", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "PazCredito", "sistema": "Android", "link_descarga": "bit.ly/pazcredito", "estado": "1", "links_retirados": "", "app_id": "BR-Android-E04", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "ElevaCredito", "sistema": "Android", "link_descarga": "bit.ly/ElevaCredito", "estado": "1", "links_retirados": "http://bit.ly/ElevaCredito1", "app_id": "BR-Android-E05", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "ProntoCredito", "sistema": "Android", "link_descarga": "https://bit.ly/prontocredito", "estado": "1", "links_retirados": "", "app_id": "BR-Android-E06", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." },
+    { "nome": "DinheiroJa", "sistema": "Android", "link_descarga": "bit.ly/4b3M3eS", "estado": "0", "links_retirados": "https://web.dinheirocred.com/", "app_id": "BR-Android-E07", "obs": "Confirmar legenda do Estado '0' antes de divulgar link." },
+    { "nome": "CreditoCerto", "sistema": "Android", "link_descarga": "bit.ly/certocredito", "estado": "1", "links_retirados": "", "app_id": "BR-Android-E08", "obs": "Confirmar legenda do Estado '1' com Produto/Operações." }
+  ],
+  "extra_msgs": [
+    {
+      "id": "MSG-01",
+      "categoria": "Pagamentos",
+      "titulo": "Canais oficiais de pagamento disponíveis no aplicativo (Brasil)",
+      "quando_utilizar": "Quando o cliente perguntar quais métodos de pagamento pode usar no aplicativo.",
+      "texto": "Olá! Para realizar o pagamento do seu contrato, utilize exclusivamente os canais oficiais gerados dentro do próprio aplicativo (como PIX ou Boleto, conforme disponibilidade exibida na aba 'Meus Empréstimos' → 'Pagamento').\n\nPor segurança, nunca realize transferências para contas de terceiros ou links externos.",
+      "orientacao": "Atualizado para o Brasil (substituindo a lista chilena Mach/Webpay/Khipu/Fintoc do manual original)."
+    },
+    {
+      "id": "MSG-02",
+      "categoria": "Reclamações / Geral",
+      "titulo": "Solicitação de informações e evidências (Pedido incompleto)",
+      "quando_utilizar": "Quando o cliente apresentar uma reclamação ou dúvida sem fornecer detalhes ou prints suficientes.",
+      "texto": "Olá! Agradecemos por entrar em contato.\n\nPara que possamos localizar o seu cadastro e oferecer a melhor orientação, por favor, informe o seu CPF/telefone cadastrado, o valor e a data da solicitação, juntamente com uma captura de tela (print) do ocorrido.\n\nAssim que recebermos essas informações, daremos continuidade imediata à sua verificação!",
+      "orientacao": "Solicitar descrição clara e prints antes de escalar para Operações."
+    },
+    {
+      "id": "MSG-03",
+      "categoria": "Dúvidas sobre utilização do aplicativo",
+      "titulo": "Localização de pedido no sistema (Sem registro aparente)",
+      "quando_utilizar": "Quando o cliente afirma ter feito um pedido mas não aparece na primeira busca.",
+      "texto": "Olá! Para localizar exatamente a sua solicitação em nosso sistema, por favor, confirme o valor solicitado, a data e o horário aproximado do pedido ou envie uma captura de tela da aba 'Meus Empréstimos' no aplicativo.",
+      "orientacao": "Usar quando a busca inicial pelo telefone não retornar o pedido."
+    },
+    {
+      "id": "MSG-04",
+      "categoria": "Reclamações / Geral",
+      "titulo": "Atualização temporária de sistema",
+      "quando_utilizar": "Quando o aplicativo estiver passando por manutenção ou atualização programada.",
+      "texto": "Olá! Nosso sistema está passando por uma atualização temporária de melhoria para tornar sua experiência mais rápida e segura. Pedimos que aguarde alguns instantes e tente acessar novamente pelo aplicativo oficial.",
+      "orientacao": "Confirmar no grupo operacional se há manutenção ativa antes de enviar."
+    }
+  ],
+  "glossario": [
+    { "original": "用户ID / UID", "traducao": "Identificação do usuário", "contexto": "Código único numérico/alfanumérico do cliente no CRM para buscas." },
+    { "original": "订单管理 / Order Management", "traducao": "Gerenciamento de pedidos", "contexto": "Menu principal no CRM para gestão de desembolsos e contratos." },
+    { "original": "放款列表 / Disbursement List", "traducao": "Lista de desembolsos", "contexto": "Tela do CRM onde se consulta o status da transferência do empréstimo ao cliente." },
+    { "original": "订单列表 / Order List", "traducao": "Lista de pedidos", "contexto": "Tela do CRM com histórico de solicitações, status de aprovação e detalhes." },
+    { "original": "还款计划 / Repayment Plan", "traducao": "Plano de pagamento", "contexto": "Tela do CRM com datas de vencimento, valores devidos e parcelas/pedidos em aberto." },
+    { "original": "还款记录 / Repayment Records", "traducao": "Histórico de pagamentos", "contexto": "Tela do CRM que registra transações de pagamento efetuadas ou em processamento." },
+    { "original": "处理中", "traducao": "Em processamento", "contexto": "Status indicando que o desembolso ou pagamento está sendo processado pelo sistema/banco." },
+    { "original": "失败", "traducao": "Falha", "contexto": "Status indicando erro na transferência bancária (desembolso) ou na tentativa de pagamento." },
+    { "original": "成功", "traducao": "Sucesso", "contexto": "Status indicando que a operação (desembolso ou pagamento) foi concluída." },
+    { "original": "待还款", "traducao": "Aguardando pagamento", "contexto": "Status de empréstimo já liberado que está ativo aguardando quitação pelo cliente." },
+    { "original": "已拒绝", "traducao": "Rejeitado", "contexto": "Status de solicitação de empréstimo não aprovada pela análise de crédito." },
+    { "original": "客户列表 / Customer List", "traducao": "Lista de clientes", "contexto": "Cadastro geral dos usuários no CRM, status de verificação e dados básicos." },
+    { "original": "未认证", "traducao": "Não verificado", "contexto": "Status cadastral indicando que o cliente não concluiu validação documental/facial." },
+    { "original": "运营", "traducao": "Operações", "contexto": "Equipe operacional responsável por conciliações, falhas de desembolso e ajustes." },
+    { "original": "售后", "traducao": "Pós-venda", "contexto": "Equipe de suporte avançado e tratativa de reclamações financeiras/pós-contratação." },
+    { "original": "优惠券", "traducao": "Cupom de desconto", "contexto": "Benefício promocional aplicável na tela de pagamento dentro do aplicativo." },
+    { "original": "本金", "traducao": "Valor principal", "contexto": "Valor base do empréstimo antes da aplicação de juros, taxas ou multas." },
+    { "original": "服务费", "traducao": "Taxa de serviço", "contexto": "Encargo administrativo/operacional cobrado sobre o produto de crédito." },
+    { "original": "IVA", "traducao": "Imposto sobre valor agregado", "contexto": "Tributo mencionado no manual original (validar nomenclatura/imposto equivalente no Brasil, ex: IOF)." },
+    { "original": "Orders (App)", "traducao": "Pedidos / Meus Empréstimos", "contexto": "Aba no aplicativo do cliente onde ficam os empréstimos ativos e histórico." },
+    { "original": "Payment / Full Payment (App)", "traducao": "Pagamento / Pagamento Total", "contexto": "Opções no aplicativo do cliente para iniciar a quitação integral do contrato." },
+    { "original": "Pay Now (App)", "traducao": "Pagar Agora", "contexto": "Botão final no aplicativo para gerar o meio de pagamento." },
+    { "original": "Link de descarga (ES)", "traducao": "Link de download", "contexto": "Endereço para baixar/instalar o aplicativo (Android/iOS)." },
+    { "original": "Estado de APP (ES)", "traducao": "Status do aplicativo", "contexto": "Indicador numérico (0 ou 1) na tabela de aplicativos (significado pendente de confirmação)." },
+    { "original": "Enlaces de marketing retirados (ES)", "traducao": "Links de marketing desativados/retirados", "contexto": "URLs antigas ou removidas de campanhas de divulgação." }
+  ],
+  "validacoes": [
+    { "tema": "Percentuais de taxas e valores líquidos (SOP-03 e SOP-19)", "risco": "O material original menciona taxa de serviço de 30% ou 35%, IVA de 5% e valor líquido de 60% ou 65%. No Brasil aplica-se IOF e regras do Banco Central/CDC.", "quem_confirma": "Produto / Financeiro / Jurídico", "status": "Pendente de confirmação", "obs": "Usar apenas os valores reais exibidos no contrato de cada cliente." },
+    { "tema": "Descontos de 5%, 20% ou outros (SOP-13 e SOP-26)", "risco": "Não há critérios claros de elegibilidade nem alçada aprovada para o Brasil.", "quem_confirma": "Supervisão / Financeiro / Operações", "status": "Pendente de confirmação", "obs": "Proibido prometer ou aplicar qualquer desconto sem autorização formal." },
+    { "tema": "Prorrogação gratuita de 2 dias (SOP-09 e SOP-10)", "risco": "Confirmar se essa regra existe na operação brasileira e qual o fluxo sistêmico.", "quem_confirma": "Supervisão / Operações", "status": "Pendente de confirmação", "obs": "Registrar justificativa e submeter ao supervisor antes de qualquer promessa." },
+    { "tema": "Redução de juros ou multas por atraso (SOP-13 e SOP-14)", "risco": "Falta definição da régua oficial de negociação de encargos moratórios.", "quem_confirma": "Cobrança / Financeiro / Supervisão", "status": "Pendente de confirmação", "obs": "Atender com empatia e submeter solicitações à análise." },
+    { "tema": "Solicitação de extratos bancários em PDF (SOP-01)", "risco": "Pode violar o princípio da minimização da LGPD se houver meios menos invasivos.", "quem_confirma": "Jurídico / Compliance / DPO", "status": "Pendente de confirmação", "obs": "Não solicitar extrato bancário sem aprovação expressa." },
+    { "tema": "Exclusão de dados pessoais (SOP-23)", "risco": "Precisa ser adequada à LGPD e às normas de guarda obrigatória do Banco Central/COAF.", "quem_confirma": "Jurídico / Compliance / DPO", "status": "Pendente de confirmação", "obs": "Escalar todas as solicitações de exclusão para o setor responsável." },
+    { "tema": "Alteração de telefone e cadastro (SOP-18)", "risco": "Alinhar com os fluxos de prevenção à fraude e autenticação no Brasil.", "quem_confirma": "Segurança / Prevenção à Fraude / Operações", "status": "Pendente de confirmação", "obs": "Nunca orientar o cliente a criar uma segunda conta/cadastro." },
+    { "tema": "Tratamento de empréstimo não autorizado (SOP-26)", "risco": "Em casos de fraude/contratação sem consentimento no Brasil, exigir pagamento viola o CDC.", "quem_confirma": "Jurídico / Compliance / Segurança", "status": "Pendente de confirmação", "obs": "Encaminhar imediatamente para auditoria sem impor pagamento." },
+    { "tema": "Políticas de cobrança (SOP-15 e SOP-29)", "risco": "Seguir rigorosamente o Código de Defesa do Consumidor (art. 42 e 71).", "quem_confirma": "Compliance / Jurídico / Gestão de Cobrança", "status": "Pendente de confirmação", "obs": "Investigar imediatamente qualquer relato de cobrança agressiva." },
+    { "tema": "Solicitação de remoção de avaliações negativas (SOP-31)", "risco": "Oferecer descontos em troca da alteração/remoção viola políticas da Google Play e CDC.", "quem_confirma": "Jurídico / Compliance / Marketing", "status": "PRÁTICA SUSPENSA", "obs": "Proibido condicionar descontos à remoção ou edição de avaliações." },
+    { "tema": "Ofertas condicionadas à retirada de reclamações (SOP-32)", "risco": "Não condicionar soluções à retirada de reclamações no Procon, Bacen ou Reclame Aqui.", "quem_confirma": "Jurídico / Compliance", "status": "Pendente de confirmação", "obs": "Resolver o mérito da reclamação com transparência." },
+    { "tema": "Promessas de prazo de resolução de 24 horas", "risco": "Evitar prometer prazos fixos sem SLA interno homologado no Brasil.", "quem_confirma": "Operações / Supervisão de Atendimento", "status": "Pendente de confirmação", "obs": "Informar que o caso está em análise prioritária." },
+    { "tema": "Métodos de pagamento e links disponíveis (Apps)", "risco": "Lista de Apps possui códigos '0' e '1' sem legenda oficial.", "quem_confirma": "Operações / Produto Brasil", "status": "Pendente de confirmação", "obs": "Confirmar significado de 0/1 nos apps." },
+    { "tema": "Prazo de 7 dias para nova solicitação após rejeição (SOP-02 e SOP-20)", "risco": "Confirmar se a motorização de crédito no Brasil usa esse intervalo.", "quem_confirma": "Produto / Risco de Crédito", "status": "Pendente de confirmação", "obs": "Não informar prazo fixo de 7 dias até confirmação." },
+    { "tema": "Disponibilidade de parcelamento (SOP-16)", "risco": "Confirmar se os produtos no Brasil operam apenas em parcela única.", "quem_confirma": "Produto / Operações Brasil", "status": "Pendente de confirmação", "obs": "Verificar estrutura do contrato no CRM." }
+  ]
+};
+
+    // Unifica mensagens extras + mensagens de todos os SOPs
+    MANUAL_DATA.msgs = [
+      ...MANUAL_DATA.extra_msgs,
+      ...MANUAL_DATA.sops.map(s => ({
+        id: `MSG-${s.ref}`,
+        categoria: s.categoria,
+        titulo: s.problema,
+        quando_utilizar: s.quando_utilizar,
+        texto: s.msg_pronta,
+        orientacao: s.observacoes,
+        lark_obs: s.lark_obs
+      }))
+    ];
+
+    let currentCategory = "ALL";
+    let currentOS = "ALL";
+    let msgMode = "chat";
+
+    function showToast(msg) {
+      const toast = document.getElementById("copy-toast");
+      const label = document.getElementById("copy-toast-msg");
+      label.textContent = msg || "Copiado!";
+      toast.classList.remove("translate-y-6", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-6", "opacity-0", "pointer-events-none");
+      }, 2200);
+    }
+
+    function copyText(text, customMsg) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(customMsg)).catch(() => fallbackCopy(text, customMsg));
+      } else {
+        fallbackCopy(text, customMsg);
+      }
+    }
+
+    function fallbackCopy(text, customMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(customMsg);
+      } catch (e) {
+        showToast("Não foi possível copiar.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatAsEmail(title, body) {
+      const cleanTitle = title.replace(/^\d+\.\s*/, "");
+      return `Assunto: Atualização sobre o seu atendimento — ${cleanTitle}\n\nPrezado(a) Cliente,\n\n${body.replace(/^Olá!\s*/i, "")}\n\nPermanecemos à inteira disposição caso necessite de qualquer esclarecimento adicional.\n\nAtenciosamente,\nEquipe de Atendimento ao Cliente`;
+    }
+
+    function setMsgMode(mode) {
+      msgMode = mode;
+      const btnChat = document.getElementById("mode-chat");
+      const btnEmail = document.getElementById("mode-email");
+      if (mode === "chat") {
+        btnChat.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white cursor-pointer";
+        btnEmail.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer";
+      } else {
+        btnEmail.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer";
+        btnChat.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer";
+      }
+      renderMsgs();
+    }
+
+    // Calculadora de Encargos
+    function toggleCalcModal(show) {
+      const modal = document.getElementById("calc-modal");
+      if (show) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        updateCalc();
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function fmtBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function updateCalc() {
+      const valor = parseFloat(document.getElementById("calc-valor").value) || 0;
+      const taxaPct = parseFloat(document.getElementById("calc-taxa").value) || 0;
+      const ivaPct = parseFloat(document.getElementById("calc-iva").value) || 0;
+
+      const taxaVal = valor * (taxaPct / 100);
+      const ivaVal = valor * (ivaPct / 100);
+      const liquido = valor - taxaVal - ivaVal;
+
+      document.getElementById("calc-resumo").innerHTML = `
+        <div><span class="block text-[10px] text-slate-400 uppercase">Taxa (${taxaPct}%)</span><strong class="text-amber-300">${fmtBRL(taxaVal)}</strong></div>
+        <div><span class="block text-[10px] text-slate-400 uppercase">IVA/Encargo (${ivaPct}%)</span><strong class="text-cyan-300">${fmtBRL(ivaVal)}</strong></div>
+        <div><span class="block text-[10px] text-slate-400 uppercase">Líquido Creditado</span><strong class="text-emerald-400">${fmtBRL(liquido)}</strong></div>
+      `;
+
+      const msg = `Olá! Verifiquei os detalhes do seu contrato para esclarecer a composição do valor:\n\n• Valor total solicitado: ${fmtBRL(valor)}\n• Taxa de serviço (${taxaPct}%): -${fmtBRL(taxaVal)}\n• Encargos / IVA (${ivaPct}%): -${fmtBRL(ivaVal)}\n• Valor líquido creditado em conta: ${fmtBRL(liquido)}\n\nComo os encargos são deduzidos antecipadamente na liberação, a quitação no vencimento corresponde ao valor total contratado de ${fmtBRL(valor)}, conforme exibido na tela de resumo antes da confirmação no aplicativo.`;
+      document.getElementById("calc-preview").textContent = msg;
+    }
+
+    function copyCalcMsg() {
+      const txt = document.getElementById("calc-preview").textContent;
+      copyText(txt, "Explicação de valores copiada!");
+    }
+
+    function setTab(tabName) {
+      const tabs = ["qr", "sops", "msgs", "apps", "glossario", "validacoes"];
+      tabs.forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle("hidden", t !== tabName);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          btn.className = "nav-tab px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 shadow transition whitespace-nowrap cursor-pointer";
+        } else {
+          btn.className = "nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap cursor-pointer";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSOP(refId) {
+      currentCategory = "ALL";
+      document.querySelectorAll(".cat-pill").forEach(pill => {
+        const isActive = pill.getAttribute("data-cat") === "ALL";
+        pill.className = isActive
+          ? "cat-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer"
+          : "cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer";
+      });
+      document.getElementById("search-sops").value = "";
+      document.getElementById("filter-sop-ref").value = refId;
+      setTab("sops");
+      renderSOPs();
+    }
+
+    function renderQR() {
+      const q = (document.getElementById("search-qr").value || "").toLowerCase().trim();
+      const cat = document.getElementById("filter-qr-cat").value;
+      const tbody = document.getElementById("qr-tbody");
+
+      const list = MANUAL_DATA.sops.filter(item => {
+        const matchCat = cat === "ALL" || item.categoria === cat;
+        const text = `${item.ref} ${item.categoria} ${item.problema} ${item.keywords} ${item.lark_obs}`.toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+
+      tbody.innerHTML = list.map(item => {
+        const encLark = encodeURIComponent(item.lark_obs || "");
+        const encMsg = encodeURIComponent(item.msg_pronta || "");
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="p-3.5 font-mono text-cyan-300 font-extrabold whitespace-nowrap">${escapeHtml(item.ref)}</td>
+            <td class="p-3.5 text-amber-300 font-semibold">${escapeHtml(item.categoria)}</td>
+            <td class="p-3.5 text-white font-bold">${escapeHtml(item.problema)}</td>
+            <td class="p-3.5 text-emerald-300/90 font-medium">${escapeHtml(item.lark_obs)}</td>
+            <td class="p-3.5 text-right whitespace-nowrap space-x-1.5">
+              <button onclick="copyText(decodeURIComponent('${encLark}'), 'Obs. Lark copiada!')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[11px] font-bold cursor-pointer" title="Copiar Observação para Planilha Lark">
+                <i class="fa-solid fa-table mr-1"></i>Lark
+              </button>
+              <button onclick="copyText(decodeURIComponent('${encMsg}'), 'Script (${escapeHtml(item.ref)}) copiado!')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold cursor-pointer" title="Copiar Script de Resposta">
+                <i class="fa-regular fa-copy mr-1"></i>Script
+              </button>
+              <button onclick="openSOP('${escapeHtml(item.ref)}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold cursor-pointer">
+                Abrir
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.getElementById("filter-sop-ref").value = "ALL";
+      document.querySelectorAll(".cat-pill").forEach(pill => {
+        const isActive = pill.getAttribute("data-cat") === cat;
+        pill.className = isActive
+          ? "cat-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer"
+          : "cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer";
+      });
+      renderSOPs();
+    }
+
+    function renderSOPs() {
+      const query = (document.getElementById("search-sops").value || "").toLowerCase().trim();
+      const refFilter = document.getElementById("filter-sop-ref").value;
+      const container = document.getElementById("sops-container");
+
+      const filtered = MANUAL_DATA.sops.filter(item => {
+        const matchCat = currentCategory === "ALL" || item.categoria === currentCategory;
+        const matchRef = refFilter === "ALL" || item.ref === refFilter;
+        const haystack = [
+          item.ref, item.categoria, item.problema, item.keywords, item.lark_obs,
+          item.quando_utilizar, item.como_consultar, item.caminho_sistema,
+          item.o_que_verificar, item.o_que_fazer, item.msg_pronta,
+          item.encaminhar_supervisor, item.encaminhar_operacoes, item.observacoes
+        ].join(" ").toLowerCase();
+
+        return matchCat && matchRef && (!query || haystack.includes(query));
+      });
+
+      document.getElementById("sop-count-label").textContent =
+        `Exibindo ${filtered.length} de ${MANUAL_DATA.sops.length} procedimentos`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="glass-card p-8 rounded-2xl text-center"><p class="text-sm font-bold text-white">Nenhum procedimento encontrado</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const encodedMsg = encodeURIComponent(item.msg_pronta || "");
+        const encodedEmail = encodeURIComponent(formatAsEmail(item.problema, item.msg_pronta || ""));
+        const encodedLark = encodeURIComponent(item.lark_obs || "");
+
+        return `
+          <article class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800 pb-3.5">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-xs font-extrabold">${escapeHtml(item.ref)}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-amber-300 text-xs font-semibold">${escapeHtml(item.categoria)}</span>
+                  ${item.status_validacao ? `<span class="px-2.5 py-0.5 rounded-md border border-slate-700 bg-slate-800/80 text-slate-300 text-[11px] font-semibold">${escapeHtml(item.status_validacao)}</span>` : ""}
+                </div>
+                <h3 class="text-base font-extrabold text-white pt-1">${escapeHtml(item.problema)}</h3>
+                <p class="text-xs text-slate-400"><strong class="text-slate-300">Quando Utilizar:</strong> ${escapeHtml(item.quando_utilizar)}</p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
+                  onclick="copyText(decodeURIComponent('${encodedLark}'), 'Obs. Lark copiada!')"
+                  class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-bold transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-table mr-1.5"></i>Copiar Obs. Lark
+                </button>
+                <button
+                  onclick="copyText(decodeURIComponent('${encodedEmail}'), 'E-mail (${escapeHtml(item.ref)}) copiado!')"
+                  class="px-3 py-2 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  <i class="fa-regular fa-envelope mr-1.5"></i>Copiar E-mail
+                </button>
+                <button
+                  onclick="copyText(decodeURIComponent('${encodedMsg}'), 'Chat (${escapeHtml(item.ref)}) copiado!')"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition cursor-pointer"
+                >
+                  <i class="fa-regular fa-copy mr-1.5"></i>Copiar Chat
+                </button>
+              </div>
+            </div>
+
+            <!-- Faixa de Padronização Lark -->
+            <div class="flex items-center justify-between gap-2 bg-amber-500/10 border border-amber-500/25 px-3.5 py-2 rounded-xl text-xs">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase text-amber-400 mr-2">Padrão Planilha Lark:</span>
+                <span class="text-amber-100 font-semibold">${escapeHtml(item.lark_obs)}</span>
+              </div>
+              <button onclick="copyText(decodeURIComponent('${encodedLark}'), 'Obs. Lark copiada!')" class="text-[11px] font-bold text-amber-300 hover:underline shrink-0 cursor-pointer">Copiar</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 space-y-2">
+                <div>
+                  <span class="block font-bold text-cyan-400 uppercase text-[11px] mb-1">Caminho Dentro do Sistema</span>
+                  <p class="font-mono text-[11px] text-amber-200 bg-slate-900 p-2 rounded-lg border border-slate-800 whitespace-pre-line">${escapeHtml(item.caminho_sistema)}</p>
+                </div>
+                <div>
+                  <span class="block font-bold text-cyan-400 uppercase text-[11px] mb-1">Como Consultar no CRM</span>
+                  <p class="text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.como_consultar)}</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 space-y-1.5">
+                <span class="block font-bold text-amber-400 uppercase text-[11px]">O que o Atendente Deve Verificar</span>
+                <p class="text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(item.o_que_verificar)}</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 space-y-1.5">
+                <span class="block font-bold text-emerald-400 uppercase text-[11px]">O que Fazer em Cada Situação</span>
+                <p class="text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(item.o_que_fazer)}</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-950 border border-emerald-500/25 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                  Mensagem Pronta para o Cliente
+                </span>
+                <button
+                  onclick="copyText(decodeURIComponent('${encodedMsg}'), 'Mensagem copiada!')"
+                  class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200 cursor-pointer"
+                >
+                  <i class="fa-regular fa-copy mr-1"></i>Copiar
+                </button>
+              </div>
+              <pre class="text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed bg-slate-900/70 p-3 rounded-lg border border-slate-800/80">${escapeHtml(item.msg_pronta)}</pre>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <span class="block font-bold text-purple-300 text-[11px] mb-1">Quando Encaminhar para o Supervisor</span>
+                <p class="text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.encaminhar_supervisor)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <span class="block font-bold text-cyan-300 text-[11px] mb-1">Quando Encaminhar para Operações</span>
+                <p class="text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.encaminhar_operacoes)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-950/25 border border-amber-500/25">
+                <span class="block font-bold text-amber-300 text-[11px] mb-1">Observações Importantes</span>
+                <p class="text-amber-100/90 leading-relaxed whitespace-pre-line">${escapeHtml(item.observacoes)}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderMsgs() {
+      const q = (document.getElementById("search-msgs").value || "").toLowerCase().trim();
+      const cat = document.getElementById("filter-msg-cat").value;
+      const container = document.getElementById("msgs-container");
+
+      const list = MANUAL_DATA.msgs.filter(m => {
+        const matchCat = cat === "ALL" || m.categoria === cat;
+        const text = `${m.id} ${m.categoria} ${m.titulo} ${m.quando_utilizar} ${m.texto} ${m.orientacao}`.toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+
+      container.innerHTML = list.map(m => {
+        const displayBody = msgMode === "email" ? formatAsEmail(m.titulo, m.texto) : m.texto;
+        const encoded = encodeURIComponent(displayBody || "");
+        const encLark = encodeURIComponent(m.lark_obs || "");
+
+        return `
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold">${escapeHtml(m.id)}</span>
+                  <span class="text-[11px] font-semibold text-amber-300">${escapeHtml(m.categoria)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${m.lark_obs ? `<button onclick="copyText(decodeURIComponent('${encLark}'), 'Obs. Lark copiada!')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold cursor-pointer" title="Copiar Obs. Lark">Lark</button>` : ""}
+                  <button
+                    onclick="copyText(decodeURIComponent('${encoded}'), '${escapeHtml(m.id)} (${msgMode.toUpperCase()}) copiada!')"
+                    class="px-3 py-1.5 rounded-lg ${msgMode === 'email' ? 'bg-indigo-600 hover:bg-indigo-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white text-xs font-bold cursor-pointer"
+                  >
+                    <i class="fa-regular fa-copy mr-1"></i>Copiar ${msgMode === 'email' ? 'E-mail' : 'Chat'}
+                  </button>
+                </div>
+              </div>
+              <h3 class="text-sm font-bold text-white">${escapeHtml(m.titulo)}</h3>
+              <p class="text-[11px] text-slate-400"><strong>Quando Utilizar:</strong> ${escapeHtml(m.quando_utilizar)}</p>
+              <pre class="text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800">${escapeHtml(displayBody)}</pre>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200 whitespace-pre-line">
+              <strong>Orientação Interna:</strong> ${escapeHtml(m.orientacao)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setAppOS(os) {
+      currentOS = os;
+      document.querySelectorAll(".os-btn").forEach(btn => {
+        const active = btn.getAttribute("data-os") === os;
+        btn.className = active
+          ? "os-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+          : "os-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer";
+      });
+      renderApps();
+    }
+
+    function renderApps() {
+      const q = (document.getElementById("search-apps").value || "").toLowerCase().trim();
+      const grid = document.getElementById("apps-grid");
+
+      const list = MANUAL_DATA.apps.filter(a => {
+        const matchOS = currentOS === "ALL" || a.sistema.toLowerCase() === currentOS.toLowerCase();
+        const text = `${a.nome} ${a.sistema} ${a.link_descarga} ${a.estado} ${a.links_retirados} ${a.app_id} ${a.obs}`.toLowerCase();
+        return matchOS && (!q || text.includes(q));
+      });
+
+      grid.innerHTML = list.map(a => {
+        const encLink = encodeURIComponent(a.link_descarga);
+        return `
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm font-extrabold text-white">${escapeHtml(a.nome)}</h3>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${a.sistema === 'IOS' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">${escapeHtml(a.sistema)}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[11px]">Estado: ${escapeHtml(a.estado)}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 font-mono mt-1">APP ID: ${escapeHtml(a.app_id)}</p>
+              </div>
+              <button onclick="copyText(decodeURIComponent('${encLink}'), 'Link copiado!')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer shrink-0">
+                <i class="fa-regular fa-copy mr-1"></i>Link
+              </button>
+            </div>
+
+            <div class="text-xs bg-slate-950 p-2.5 rounded-xl border border-slate-800 break-all">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Link de Descarga</span>
+              <span class="text-cyan-300 font-mono text-[11px]">${escapeHtml(a.link_descarga || "—")}</span>
+            </div>
+
+            <p class="text-[11px] text-amber-200/90 leading-relaxed whitespace-pre-line"><strong>Obs.:</strong> ${escapeHtml(a.obs)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderGlossario() {
+      const q = (document.getElementById("search-glossario").value || "").toLowerCase().trim();
+      const tbody = document.getElementById("glossario-tbody");
+      const list = MANUAL_DATA.glossario.filter(g =>
+        !q || `${g.original} ${g.traducao} ${g.contexto}`.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = list.map(g => {
+        const encOrig = encodeURIComponent(g.original);
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="p-3.5 font-mono text-cyan-300 font-semibold">${escapeHtml(g.original)}</td>
+            <td class="p-3.5 text-white font-bold">${escapeHtml(g.traducao)}</td>
+            <td class="p-3.5 text-slate-300">${escapeHtml(g.contexto)}</td>
+            <td class="p-3.5 text-right">
+              <button onclick="copyText(decodeURIComponent('${encOrig}'), 'Termo copiado!')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold cursor-pointer">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderValidacoes() {
+      const q = (document.getElementById("search-validacoes").value || "").toLowerCase().trim();
+      const container = document.getElementById("validacoes-container");
+      const list = MANUAL_DATA.validacoes.filter(v =>
+        !q || `${v.tema} ${v.risco} ${v.quem_confirma} ${v.status} ${v.obs}`.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = list.map((v, i) => `
+        <div class="glass-card rounded-2xl p-4 space-y-2.5 border border-rose-500/20">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-white">${i + 1}. ${escapeHtml(v.tema)}</h3>
+            <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[10px] font-bold shrink-0">${escapeHtml(v.status)}</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-slate-400 block">Qual é a Dúvida ou Risco:</span>
+            <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(v.risco)}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px]">
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <span class="text-cyan-400 font-bold block">Quem Deve Confirmar:</span>
+              <span class="text-slate-200">${escapeHtml(v.quem_confirma)}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-950/25 border border-amber-500/25">
+              <span class="text-amber-300 font-bold block">Observações:</span>
+              <span class="text-amber-100 whitespace-pre-line">${escapeHtml(v.obs)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const sopSelect = document.getElementById("filter-sop-ref");
+      MANUAL_DATA.sops.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.ref;
+        opt.textContent = `${s.ref} — ${s.problema}`;
+        sopSelect.appendChild(opt);
+      });
+
+      renderQR();
+      renderSOPs();
+      renderMsgs();
+      renderApps();
+      renderGlossario();
+      renderValidacoes();
+    });
+  </script>
+</body>
+</html>
